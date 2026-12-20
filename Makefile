@@ -28,9 +28,9 @@ test:
 	CGO_ENABLED=0 go test -count=1 ./internal/sandbox
 	@if command -v node >/dev/null; then $(MAKE) --no-print-directory jstest; else echo "node not installed, skipping JS tests"; fi
 
-# rules engine, solver, campaign and music composer tests (Node 18+)
+# rules engine, art and music composer tests (Node 18+)
 jstest:
-	node --test web/js/engine/*.test.mjs $(wildcard web/js/audio/*.test.mjs)
+	node --test $(wildcard web/js/games/*.test.mjs web/js/audio/*.test.mjs web/js/art/*/*.test.mjs web/js/*.test.mjs)
 
 # also vet for arm64 and macOS, so Linux/arch specific code stays behind
 # build tags

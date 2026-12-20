@@ -113,7 +113,7 @@ func TestClientConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	for k, v := range map[string]any{"defaultLanguage": "sv", "defaultView": "2d", "musicVolume": 33.0, "version": "test",
-		"defaultDifficulty": "normal", "defaultGame": "hearts", "defaultTheme": "classic", "defaultDeck": "classic", "defaultBack": "royal", "defaultFelt": "green",
+		"defaultDifficulty": "normal", "defaultGame": "hearts", "defaultTheme": "classic", "defaultDeck": "classic", "defaultBack": "royal", "defaultFelt": "auto",
 		"demoIdleSeconds": 60.0, "sfxVolume": 80.0, "arcadeMode": "auto"} {
 		if cc[k] != v {
 			t.Errorf("%s = %v, want %v", k, cc[k], v)

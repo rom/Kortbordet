@@ -62,7 +62,7 @@ async function boot() {
   window.addEventListener('keydown', unlock);
 
   const qs = new URLSearchParams(location.search);
-  if (qs.has('demo')) app.demo();
+  if (qs.has('demo')) app.demo(qs.get('demo') || undefined);
   else if (qs.get('play')) app.quickStart(qs.get('play'), qs.get('variant'));
   else app.show('title');
 }

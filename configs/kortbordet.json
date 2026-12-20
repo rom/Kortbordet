@@ -36,7 +36,7 @@
   "default-theme": "classic",
   "default-deck": "classic",
   "default-back": "royal",
-  "default-felt": "green",
+  "default-felt": "auto",
   "demo-idle-seconds": 60,
   "music-volume": 70,
   "sfx-volume": 80,

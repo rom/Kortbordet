@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kortbordet – card art preview</title>
+<style>
+  body { margin: 0; padding: 16px 24px; background: #2b2724; color: #eee; font: 14px/1.4 Inter, system-ui, sans-serif; }
+  h1 { font-weight: 600; margin: 0 0 8px; }
+  h2 { margin: 28px 0 8px; font-weight: 600; border-bottom: 1px solid #555; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #bbb; }
+  canvas { display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+  .controls { position: sticky; top: 0; background: #2b2724; padding: 8px 0; z-index: 1; display: flex; gap: 16px; align-items: center; }
+</style>
+</head>
+<body>
+<h1>Kortbordet – card art</h1>
+<div class="controls">
+  <label>Card width <input id="w" type="range" min="40" max="720" value="110"></label>
+  <label>Indices <select id="ix"><option value="en">en</option><option value="sv">sv</option></select></label>
+  <label>Deck <select id="only"><option value="">all</option></select></label>
+</div>
+<div id="out"></div>
+<script type="module" src="cards.js"></script>
+</body>
+</html>

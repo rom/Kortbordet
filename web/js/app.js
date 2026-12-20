@@ -143,7 +143,9 @@ export const app = {
       if (!g) return;
       const gt = gameText(g);
       if (!g.variants.some((v) => v.id === q.variant)) q.variant = g.variants[0].id;
-      q.players = Math.max(g.players.min, Math.min(g.players.max, q.players || g.players.def));
+      const vdef = g.variants.find((v) => v.id === q.variant);
+      const pr = { ...g.players, ...(vdef?.players || {}) };
+      q.players = Math.max(pr.min, Math.min(pr.max, q.players || g.players.def));
       q.opts = q.opts && q.optsGame === q.game ? q.opts : {};
       q.optsGame = q.game;
       const vt = gt.variants?.[q.variant] || {};
@@ -152,7 +154,7 @@ export const app = {
         h('p.lead', gt.short || ''),
         field('quick.variant', select(g.variants.map((v) => [v.id, gt.variants?.[v.id]?.name || v.id]), q.variant, (v) => { q.variant = v; q.opts = {}; draw(); })),
         h('p.variant-desc', vt.desc || ''),
-        g.players.min !== g.players.max ? field('quick.players', select(range(g.players.min, g.players.max).filter((n) => !g.teams || n % 2 === 0).map((n) => [n, String(n)]), q.players, (v) => { q.players = Number(v); })) : null,
+        pr.min !== pr.max ? field('quick.players', select(range(pr.min, pr.max).filter((n) => vdef?.players || !g.teams || n % 2 === 0).map((n) => [n, String(n)]), q.players, (v) => { q.players = Number(v); })) : null,
         field('quick.difficulty', select(DIFFICULTIES.map((d) => [d, t('diff.' + d)]), settings.difficulty, (v) => saveSettings({ difficulty: v }))),
         field('quick.scene', select([['random', t('quick.randomScene')], ...SCENE_IDS.map((s) => [s, sceneName(this.d.art.scenes, s)])], q.scene || 'random', (v) => { q.scene = v; })),
       );
@@ -358,9 +360,11 @@ export const app = {
     const box = clear($('#result'));
     const won = info.won;
     if (o.mode === 'demo') {
-      setTimeout(() => { if (this.screen === 'play') this.demo(); }, 3000);
+      setTimeout(() => { if (this.screen === 'play') this.demo(this.demoOnly); }, 3000);
       return;
     }
+    this.lastMusic = null;
+    if (won) this.d.audio?.music({ kind: 'victory', seed: o.level || 1 });
     const rows = h('ol.result-list', (status.ranking?.length ? status.ranking : info.names.map((_, i) => i)).map((s) =>
       h('li' + (status.winners?.includes(s) ? '.winner' : '') + (s === info.me ? '.me' : ''), h('span', info.names[s]), h('b', status.scores?.[s] ?? ''))));
     if (o.mode === 'campaign') {
@@ -447,10 +451,11 @@ export const app = {
   render_online(el) { renderLobby(clear($('#online-body', el)), this); },
 
   // ---- demo -----------------------------------------------------------------
-  demo() {
+  demo(only) {
     const ids = Object.keys(this.d.games);
     if (!ids.length) return;
-    const gid = ids[Math.floor(Math.random() * ids.length)];
+    const gid = only && this.d.games[only] ? only : ids[Math.floor(Math.random() * ids.length)];
+    this.demoOnly = only;
     const g = this.d.games[gid];
     const v = g.variants[Math.floor(Math.random() * g.variants.length)];
     const n = Math.min(g.players.max, Math.max(g.players.min, g.players.def));

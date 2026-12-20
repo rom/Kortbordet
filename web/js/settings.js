@@ -47,6 +47,7 @@ export function loadSettings(serverDefaults = {}) {
   if (d.defaultView) settings.view = d.defaultView;
   if (d.defaultDeck) settings.deck = d.defaultDeck;
   if (d.defaultBack) settings.back = d.defaultBack;
+  if (d.defaultFelt) settings.felt = d.defaultFelt;
   if (d.defaultTheme && THEMES.includes(d.defaultTheme)) settings.theme = d.defaultTheme;
   if (d.defaultGame) settings.lastGame = d.defaultGame;
   if (typeof d.musicVolume === 'number') settings.music = d.musicVolume / 100;

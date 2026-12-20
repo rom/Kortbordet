@@ -103,7 +103,7 @@ export function layout(view, opts = {}) {
         const isTop = k === shown - 1;
         const card = isTop && zz.top ? zz.top : null;
         push({
-          key: isTop && zz.top ? keyFor(zz.top) : `${zz.id}~${count - shown + k}`,
+          key: isTop && zz.top ? keyFor(zz.top) : `${zz.id}~${shown - 1 - k}`,
           card, faceUp: !!card, x: p.x - k * 1.2, y: p.y - k * 1.6, rot: 0, w: cw, h: cw * CARD_RATIO,
           zone: zz.id, index: count - shown + k, playable: clickZone.has(zz.id) && isTop, selected: false,
           dim: false, highlight: clickZone.has(zz.id) && isTop, spawn: p,
@@ -220,7 +220,7 @@ export function layout(view, opts = {}) {
       for (let k = 0; k < shown; k++) {
         const isTop = k === shown - 1;
         const card = isTop && zz.top ? zz.top : null;
-        push({ key: isTop && card ? keyFor(card) : `${zz.id}~${count - shown + k}`, card, faceUp: !!card, x: p.x - k, y: p.y - k * 1.4,
+        push({ key: isTop && card ? keyFor(card) : `${zz.id}~${shown - 1 - k}`, card, faceUp: !!card, x: p.x - k, y: p.y - k * 1.4,
           rot: r === 0 ? 0 : a.angle + Math.PI, w: 62, h: 62 * CARD_RATIO, zone: zz.id, index: k, seat: zz.seat,
           playable: clickZone.has(zz.id) && isTop, selected: false, dim: false, highlight: false, spawn: a });
       }

@@ -148,7 +148,7 @@ func Defaults() *Config {
 		DefaultTheme:      "classic",
 		DefaultDeck:       "classic",
 		DefaultBack:       "royal",
-		DefaultFelt:       "green",
+		DefaultFelt:       "auto",
 		DemoIdleSeconds:   60,
 		MusicVolume:       70,
 		SFXVolume:         80,
@@ -199,7 +199,7 @@ func bind(fs *flag.FlagSet, c *Config) {
 	fs.StringVar(&c.DefaultTheme, "default-theme", c.DefaultTheme, "client default colour theme")
 	fs.StringVar(&c.DefaultDeck, "default-deck", c.DefaultDeck, "client default card face design (classic, fourcolor, large, nordic, modern)")
 	fs.StringVar(&c.DefaultBack, "default-back", c.DefaultBack, "client default card back design")
-	fs.StringVar(&c.DefaultFelt, "default-felt", c.DefaultFelt, "client default table cloth")
+	fs.StringVar(&c.DefaultFelt, "default-felt", c.DefaultFelt, "client default table cloth (auto = matches the scene, green, blue, red, burgundy, teal, purple, black, sand)")
 	fs.IntVar(&c.DemoIdleSeconds, "demo-idle-seconds", c.DemoIdleSeconds, "start the demo after this many idle seconds in the menu (0 = off)")
 	fs.IntVar(&c.MusicVolume, "music-volume", c.MusicVolume, "client default music volume (0-100)")
 	fs.IntVar(&c.SFXVolume, "sfx-volume", c.SFXVolume, "client default sound effect volume (0-100)")
