@@ -1,0 +1,33 @@
+## <summary>Kortbordet game server.</summary>
+
+########################################
+## <summary>
+##	Read the Kortbordet configuration.
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`kortbordet_read_config',`
+	gen_require(`
+		type kortbordet_etc_t;
+	')
+	read_files_pattern($1, kortbordet_etc_t, kortbordet_etc_t)
+')
+
+########################################
+## <summary>
+##	Write ACME challenge files into the Kortbordet webroot
+##	(for certbot/lego in webroot mode).
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`kortbordet_manage_acme',`
+	gen_require(`
+		type kortbordet_acme_t;
+	')
+	manage_files_pattern($1, kortbordet_acme_t, kortbordet_acme_t)
+	manage_dirs_pattern($1, kortbordet_acme_t, kortbordet_acme_t)
+')

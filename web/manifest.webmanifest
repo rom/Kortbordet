@@ -1,0 +1,10 @@
+{
+  "name": "Kortbordet",
+  "short_name": "Kortbordet",
+  "description": "Classic card games around one table",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#0f1a14",
+  "theme_color": "#14231b",
+  "icons": [{ "src": "img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

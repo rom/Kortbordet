@@ -1,0 +1,8 @@
+/usr/local/bin/kortbordet                       --  gen_context(system_u:object_r:kortbordet_exec_t,s0)
+/etc/kortbordet(/.*)?                               gen_context(system_u:object_r:kortbordet_etc_t,s0)
+/etc/kortbordet/tls(/.*)?                           gen_context(system_u:object_r:kortbordet_cert_t,s0)
+/var/lib/kortbordet(/.*)?                           gen_context(system_u:object_r:kortbordet_var_lib_t,s0)
+/var/lib/private/kortbordet(/.*)?                   gen_context(system_u:object_r:kortbordet_var_lib_t,s0)
+/var/lib/kortbordet-acme(/.*)?                      gen_context(system_u:object_r:kortbordet_acme_t,s0)
+/usr/lib/systemd/system/kortbordet.*            --  gen_context(system_u:object_r:kortbordet_unit_file_t,s0)
+/etc/systemd/system/kortbordet.*                --  gen_context(system_u:object_r:kortbordet_unit_file_t,s0)

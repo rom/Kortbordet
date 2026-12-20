@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#14231b">
+<meta name="description" content="Kortbordet – classic card games around one table: Hearts, Whist, Skitgubbe, Vändåtta, Rummy, 500, Blackjack, Go Fish and more.">
+<title>Kortbordet</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/main.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body class="booting theme-classic">
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="table" aria-label="Card table"></div>
+<canvas id="fg" aria-hidden="true"></canvas>
+
+<header id="topbar">
+  <div class="brand"><span class="logo-mark">♠♥</span><span class="logo-text">Kortbordet</span></div>
+  <div id="hud-title" class="hud-title"></div>
+  <div class="tools">
+    <button class="flag" data-lang="en" data-i18n-title="set.langEn"><span class="flag-img flag-en"></span></button>
+    <button class="flag" data-lang="sv" data-i18n-title="set.langSv"><span class="flag-img flag-sv"></span></button>
+    <button id="btn-view" class="icon play-only" data-i18n-title="ui.toggleView">🎲</button>
+    <button id="btn-mute" class="icon" data-i18n-title="ui.mute">🔊</button>
+    <button id="btn-full" class="icon" data-i18n-title="ui.fullscreen">⛶</button>
+    <button id="btn-help" class="icon" data-i18n-title="menu.help">?</button>
+    <button id="btn-settings" class="icon" data-i18n-title="menu.settings">⚙</button>
+    <button id="btn-menu" class="icon play-only" data-i18n-title="pause.title">☰</button>
+    <button id="btn-exit-arcade" class="icon arcade-only" data-i18n-title="menu.exitArcade">⏏</button>
+  </div>
+</header>
+
+<div id="hud" hidden>
+  <aside id="side">
+    <div id="scoreboard"></div>
+    <div id="info"></div>
+    <div class="side-btns">
+      <button id="hint-btn" class="btn small" data-i18n-title="key.hint">💡 <span></span></button>
+      <button id="sheet-btn" class="btn small" hidden data-i18n="ui.scoreSheet">Score sheet</button>
+      <button id="log-toggle" class="btn small" data-i18n="ui.log">Log</button>
+    </div>
+  </aside>
+  <section id="logpanel">
+    <div id="log" aria-live="polite"></div>
+    <form id="chat-form" autocomplete="off">
+      <input id="chat-input" type="text" maxlength="240" data-i18n-placeholder="chat.placeholder">
+      <button class="btn small" data-i18n="chat.send">Send</button>
+    </form>
+  </section>
+  <div id="actionbar">
+    <div id="prompt" aria-live="polite"></div>
+    <div id="actions"></div>
+  </div>
+  <div id="chooser" class="panel" hidden></div>
+  <div id="round" class="panel modal" hidden></div>
+</div>
+
+<main id="screens">
+  <section class="screen" id="screen-title" hidden>
+    <div class="title-wrap">
+      <h1 class="title-logo"><span class="tl-suits">♠ ♥ ♦ ♣</span><span class="tl-word">Kortbordet</span><small data-i18n="title.tagline">Classic card games around one table</small></h1>
+      <div id="title-chars"></div>
+      <nav id="title-menu" class="menu-col"></nav>
+      <div id="title-version" class="version"></div>
+    </div>
+  </section>
+  <section class="screen panel-screen" id="screen-quick" hidden>
+    <h2 data-i18n="menu.quick">Quick play</h2>
+    <div class="quick">
+      <div id="quick-games" class="game-grid"></div>
+      <div id="quick-panel" class="panel"></div>
+    </div>
+  </section>
+  <section class="screen panel-screen" id="screen-campaign" hidden>
+    <h2 data-i18n="menu.campaign">Campaign</h2>
+    <div class="campaign">
+      <div id="campaign-body"></div>
+      <aside id="camp-level" class="panel"></aside>
+    </div>
+  </section>
+  <section class="screen panel-screen" id="screen-online" hidden><div id="online-body" class="panel"></div></section>
+  <section class="screen panel-screen" id="screen-top10" hidden><div id="top10-body" class="panel"></div></section>
+  <section class="screen" id="screen-play" hidden></section>
+</main>
+
+<div id="overlay" hidden><div class="overlay-card panel"><button class="close icon" data-close aria-label="Close">✕</button><div id="overlay-body"></div></div></div>
+<div id="result" class="panel modal" hidden></div>
+<canvas id="cine" hidden></canvas>
+<div id="toast" role="status"></div>
+<div id="boot-error" hidden></div>
+<noscript>Kortbordet needs JavaScript.</noscript>
+</body>
+</html>
