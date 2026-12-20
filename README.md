@@ -13,15 +13,19 @@ browser, on a phone, a tablet, a desktop or a 4K TV. All graphics, film
 sequences, music and sound are generated in the browser, so there are no
 asset files. In English and Swedish.
 
-![The club, a game of Hearts in 2D](docs/images/hearts-2d.jpg)
+![A game of Hearts in 2D](docs/images/hearts-2d.jpg)
 
 | | |
 |---|---|
-| ![Title screen](docs/images/title.jpg) | ![Swedish whist on the beach in 3D](docs/images/whist-3d.jpg) |
+| ![Title screen](docs/images/title.jpg) | ![Swedish whist in 3D](docs/images/whist-3d.jpg) |
 | ![Choosing a game, variant and rules](docs/images/quick-play.jpg) | ![The 40-level campaign](docs/images/campaign.jpg) |
-| ![Vändåtta in Swedish](docs/images/vandatta-sv.jpg) | ![Kasino in the café](docs/images/kasino.jpg) |
-| ![Gin rummy](docs/images/ginrummy.jpg) | ![Built-in help with every rule and variant](docs/images/help.jpg) |
-| ![Settings: decks, backs, themes, keys](docs/images/settings.jpg) | <img src="docs/images/phone.jpg" alt="Blackjack on a phone" width="260"> |
+| ![Vändåtta in Swedish](docs/images/vandatta-sv.jpg) | ![Kasino](docs/images/kasino.jpg) |
+| ![Film sequence before level 10](docs/images/level-film.jpg) | ![The first boss, the Baron of Bluff](docs/images/boss-film.jpg) |
+| ![The boss table: the club in boss mode](docs/images/boss-table.jpg) | ![Gin rummy](docs/images/ginrummy.jpg) |
+| ![Built-in help with every rule and variant](docs/images/help.jpg) | ![Settings: decks, backs, themes, keys](docs/images/settings.jpg) |
+
+<p align="center"><img src="docs/images/phone.jpg" alt="Blackjack on a phone" width="300"></p>
+
 
 ## Features
 

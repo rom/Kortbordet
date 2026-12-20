@@ -100,6 +100,31 @@ try {
   await wait(p, 2000);
   await shot(p, 'campaign');
 
+  // the boss film before level 10, then the boss table
+  p = await page({ cinematics: true });
+  await p.goto(base + '/?nointro');
+  await p.evaluate(async () => {
+    const c = await import('/js/campaign.js');
+    const r = c.newRun('normal');
+    Object.assign(r, { level: 10, maxLevel: 10, xp: 9000 });
+    c.saveRun(r);
+  });
+  await p.reload();
+  await wait(p, 1500);
+  await p.getByRole('button', { name: /Continue campaign/ }).first().click();
+  await wait(p, 800);
+  await p.getByRole('button', { name: 'Sit down and play' }).first().click();
+  await wait(p, 3500);
+  await p.screenshot({ path: join(outDir, 'level-film.jpg'), type: 'jpeg', quality: 84 });
+  console.log('docs/images/level-film.jpg');
+  await p.keyboard.press('Escape');
+  await wait(p, 3500);
+  await p.screenshot({ path: join(outDir, 'boss-film.jpg'), type: 'jpeg', quality: 84 });
+  console.log('docs/images/boss-film.jpg');
+  await p.keyboard.press('Escape');
+  await wait(p, 6000);
+  await shot(p, 'boss-table');
+
   p = await page();
   await p.goto(base + '/?nointro');
   await wait(p, 1500);
