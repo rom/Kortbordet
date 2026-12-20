@@ -23,9 +23,11 @@ export function createStage(backCanvas, frontCanvas, deps) {
   const ctxF = frontCanvas?.getContext('2d');
 
   function size() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1) * quality;
+    const MAX_PIXELS = 2560 * 1440; // 4K screens get an upscaled backdrop
     for (const c of [backCanvas, frontCanvas]) {
       if (!c) continue;
+      const area = Math.max(1, c.clientWidth * c.clientHeight);
+      const dpr = Math.min(Math.min(2, window.devicePixelRatio || 1), Math.sqrt(MAX_PIXELS / area)) * quality;
       const w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     }
