@@ -217,6 +217,9 @@ export function createTable2D(el, deps) {
       e.appendChild(sc);
       if (s.badge) { const b = document.createElement('em'); b.textContent = tx(s.badge); e.appendChild(b); }
       tagLayer.appendChild(e);
+      // keep the whole tag on the board (side seats on narrow screens)
+      const half = e.offsetWidth / 2 + 6;
+      if (half > 6) e.style.left = Math.max(half, Math.min(W - half, x)) + 'px';
     }
     trumpEl.textContent = '';
     if (layout.trump) {
