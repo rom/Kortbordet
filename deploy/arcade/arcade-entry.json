@@ -1,0 +1,129 @@
+{
+  "id": "kortbordet",
+  "title": "Kortbordet",
+  "tagline": "Fifteen classic card games around one table",
+  "description": "Hearts (Hjärter), Whist, Spades, Plump, Skitgubbe, War, Vändåtta, Go Fish (Finns i sjön), Svarte Petter, Sevens (Sjuan), Blackjack, Rummy, Gin Rummy, 500 Rum (Fem hundra) and Kasino, with their common variants and custom rules, against chatty computer opponents or friends online. A 40-level campaign through a club, a garden, a café, a game room, a living room, the beach, the woods, the jungle and a lounge, with a boss every ten levels and the Card King at level 40. 2D and 3D tables, film sequences, music for every level, six difficulties from Super Easy to Insane, XP, stamina and strength.",
+  "genre": "Cards",
+  "released": "2026-12-20",
+  "color": "#e6b84f",
+  "cover": "kortbordet.jpg",
+  "players": "1-8 online",
+  "tags": [
+    "card games",
+    "15 games",
+    "40 levels",
+    "2D / 3D",
+    "online + chat",
+    "6 difficulties"
+  ],
+  "command": "kortbordet",
+  "args": [
+    "-listen",
+    "{address}",
+    "-port",
+    "{port}",
+    "-data-dir",
+    "{data}",
+    "-trusted-proxies",
+    "127.0.0.1/32,::1/128"
+  ],
+  "healthPath": "/healthz",
+  "highScores": {
+    "paths": [
+      "/api/scores?difficulty=all"
+    ],
+    "list": "entries",
+    "name": "name",
+    "score": "score",
+    "date": "date",
+    "detail": "difficulty",
+    "submitPath": "/api/scores"
+  },
+  "controls": [
+    {
+      "keys": "Mouse / touch",
+      "action": "Play a card, draw from a pile"
+    },
+    {
+      "keys": "Arrows + Space",
+      "action": "Choose a card or button and play it"
+    },
+    {
+      "keys": "H",
+      "action": "Hint"
+    },
+    {
+      "keys": "V",
+      "action": "2D / 3D view"
+    },
+    {
+      "keys": "T",
+      "action": "Chat"
+    },
+    {
+      "keys": "Esc",
+      "action": "Pause menu (hold to leave)"
+    }
+  ],
+  "keys": {
+    "up": "ArrowUp",
+    "down": "ArrowDown",
+    "left": "ArrowLeft",
+    "right": "ArrowRight",
+    "a": "Space",
+    "b": "KeyH",
+    "x": "KeyV",
+    "y": "KeyS",
+    "start": "Enter",
+    "select": "Escape"
+  },
+  "source": {
+    "repo": "https://github.com/rom/Kortbordet",
+    "build": "make build",
+    "install": [
+      "bin/kortbordet:kortbordet"
+    ]
+  },
+  "translations": {
+    "sv": {
+      "tagline": "Femton klassiska kortspel runt ett bord",
+      "description": "Hjärter, Whist, Spader, Plump, Skitgubbe, Krig, Vändåtta, Finns i sjön, Svarte Petter, Sjuan, Blackjack, Rummy, Gin Rummy, Fem hundra och Kasino, med vanliga varianter och egna regler, mot pratsamma datorspelare eller vänner online. En kampanj med 40 nivåer genom en klubb, en trädgård, ett kafé, ett spelrum, ett vardagsrum, stranden, skogen, djungeln och en lounge, med en boss var tionde nivå och Kortkungen på nivå 40. 2D- och 3D-bord, filmsekvenser, musik för varje nivå, sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka.",
+      "genre": "Kortspel",
+      "players": "1-8 online",
+      "tags": [
+        "kortspel",
+        "15 spel",
+        "40 nivåer",
+        "2D / 3D",
+        "online + chatt",
+        "6 svårighetsgrader"
+      ],
+      "controls": [
+        {
+          "keys": "Mus / pek",
+          "action": "Spela ett kort, dra från en hög"
+        },
+        {
+          "keys": "Piltangenter + Mellanslag",
+          "action": "Välj kort eller knapp och spela"
+        },
+        {
+          "keys": "H",
+          "action": "Tips"
+        },
+        {
+          "keys": "V",
+          "action": "2D- / 3D-vy"
+        },
+        {
+          "keys": "T",
+          "action": "Chatt"
+        },
+        {
+          "keys": "Esc",
+          "action": "Pausmeny (håll in för att lämna)"
+        }
+      ]
+    }
+  }
+}

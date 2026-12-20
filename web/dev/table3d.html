@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kortbordet – 3D table preview</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #eee; font: 13px/1.3 Inter, system-ui, sans-serif; overflow: hidden; }
+  #table { position: absolute; inset: 0; }
+  #bar { position: absolute; left: 8px; top: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; z-index: 2;
+         background: rgba(0,0,0,.45); padding: 6px 8px; border-radius: 8px; backdrop-filter: blur(4px); }
+  button, select { font: inherit; background: #2b2b33; color: #eee; border: 1px solid #555; border-radius: 6px; padding: 4px 8px; }
+  #log { position: absolute; left: 8px; bottom: 8px; z-index: 2; background: rgba(0,0,0,.5); padding: 4px 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div id="table"></div>
+<div id="bar">
+  <button id="play">Play a card</button>
+  <button id="trick">Collect trick</button>
+  <button id="deal">Re-deal</button>
+  <button id="flip">Flip trick</button>
+  <button id="select">Select 3</button>
+  <select id="scene"></select>
+  <select id="deck"></select>
+  <select id="back"></select>
+  <select id="felt"><option value="auto">felt: scene</option></select>
+  <label><input type="checkbox" id="live" checked> live scene</label>
+</div>
+<div id="log">click a glowing card</div>
+<script type="module" src="table3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# AppArmor profile for the Kortbordet game server (Debian/Ubuntu/SUSE).
+# Install:  sudo cp deploy/apparmor/usr.local.bin.kortbordet /etc/apparmor.d/
+#           sudo apparmor_parser -r /etc/apparmor.d/usr.local.bin.kortbordet
+# Check:    sudo aa-status | grep kortbordet
+# Denials:  journalctl -k | grep 'apparmor="DENIED"'
+abi <abi/3.0>,
+include <tunables/global>
+
+profile kortbordet /usr/local/bin/kortbordet flags=(enforce) {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+
+  # the built-in sandbox drops these after binding / switching user
+  capability net_bind_service,
+  capability setpcap,
+  capability setuid,
+  capability setgid,
+  capability chown,
+
+  network inet stream,
+  network inet6 stream,
+  network unix dgram,
+  signal (receive) set=(hup, term, int, kill) peer=unconfined,
+  signal (receive) set=(hup, term, int, kill) peer=/usr/bin/systemctl,
+  signal (send, receive) peer=kortbordet,
+
+  /usr/local/bin/kortbordet mr,
+  /etc/kortbordet/ r,
+  /etc/kortbordet/** r,
+  /etc/letsencrypt/live/** r,
+  /etc/letsencrypt/archive/** r,
+  /var/lib/kortbordet-acme/** r,
+  owner /var/lib/kortbordet/ rw,
+  owner /var/lib/kortbordet/** rwk,
+  owner /var/lib/private/kortbordet/ rw,
+  owner /var/lib/private/kortbordet/** rwk,
+  /etc/localtime r,
+  /usr/share/zoneinfo/** r,
+  /dev/null rw,
+  /proc/sys/net/core/somaxconn r,
+  /sys/kernel/mm/transparent_hugepage/hpage_pmd_size r,
+  /sys/fs/cgroup/** r,
+  owner /proc/@{pid}/** r,
+
+  # never: executing programs, tracing, mounting, kernel tunables
+  deny /** x,
+  deny ptrace,
+  deny mount,
+  deny /proc/sys/kernel/** w,
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kortbordet – audio preview</title>
+<script type="module" src="audio.js"></script>
+</head>
+<body>
+<header>
+  <h1>Kortbordet · audio preview</h1>
+  <p>Procedural music and synthesized sound effects (Web Audio, no files). Click <b>Unlock</b> first.</p>
+  <div class="row">
+    <button id="unlock">Unlock audio</button>
+    <button id="stop">Stop music</button>
+    <label><input type="checkbox" id="mute"> Mute</label>
+    <label>Music <input type="range" id="vmusic" min="0" max="1" step="0.01" value="0.6"></label>
+    <label>SFX <input type="range" id="vsfx" min="0" max="1" step="0.01" value="0.8"></label>
+    <label>Seed <input type="number" id="seed" value="1" min="0"></label>
+    <label>Scene for levels <select id="scene"><option value="">(by level)</option></select></label>
+  </div>
+  <div id="now">Nothing playing</div>
+  <canvas id="scope" width="900" height="90"></canvas>
+</header>
+<section><h2>Themes</h2><div class="row" id="themes"></div></section>
+<section><h2>Scene styles (level 1 of each scene)</h2><div class="row" id="scenes"></div></section>
+<section><h2>Levels 1–40</h2><div class="grid" id="levels"></div></section>
+<section><h2>Sound effects</h2><div class="row" id="sfx"></div></section>
+<section><h2>Offline render check</h2><div class="row"><button id="check">Render &amp; measure</button></div><pre id="checkout"></pre></section>
+</body>
+</html>

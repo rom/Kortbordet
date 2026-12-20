@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kortbordet – cinematics preview</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #eee; font: 14px system-ui, sans-serif; overflow: hidden; }
+  header { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 10px; background: rgba(20,22,30,.85); z-index: 2; }
+  button, select { font: inherit; background: #2c3246; color: #fff; border: 1px solid #4a5270; border-radius: 6px; padding: 4px 10px; }
+  #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #log { margin-left: auto; opacity: .7; }
+  body.clean header { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <span id="buttons"></span>
+  <label>Lang <select id="lang"><option>en</option><option>sv</option></select></label>
+  <label>Scene <select id="scene"></select></label>
+  <span id="log"></span>
+</header>
+<canvas id="stage"></canvas>
+<script type="module" src="cinema.js"></script>
+</body>
+</html>

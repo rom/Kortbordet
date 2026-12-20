@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kortbordet – characters preview</title>
+<style>
+  html, body { margin: 0; background: #14161c; color: #e8e4dc; font: 14px system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #1e2230; position: sticky; top: 0; z-index: 2; }
+  header label { display: flex; gap: 4px; align-items: center; }
+  button, select, input { font: inherit; background: #2c3246; color: #fff; border: 1px solid #4a5270; border-radius: 6px; padding: 4px 8px; }
+  button:hover { background: #3a4260; }
+  #grid { display: block; width: 100%; }
+  #portraits { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
+  #portraits canvas { border-radius: 10px; }
+  #fps { margin-left: auto; opacity: .7; }
+</style>
+</head>
+<body>
+<header>
+  <label>Pose <select id="pose"><option>seated</option><option>standing</option><option>walk</option></select></label>
+  <label>Mood <select id="mood"></select></label>
+  <span id="gestures"></span>
+  <label>Cards <input id="cards" type="number" min="0" max="13" value="5" style="width:4em"></label>
+  <label>Cols <input id="cols" type="number" min="1" max="12" value="6" style="width:4em"></label>
+  <label>Lang <select id="lang"><option>en</option><option>sv</option></select></label>
+  <button id="say">Say</button>
+  <button id="look">Look at mouse</button>
+  <label><input id="only" type="text" placeholder="filter id" style="width:7em"></label>
+  <span id="fps"></span>
+</header>
+<canvas id="grid"></canvas>
+<div id="portraits"></div>
+<script type="module" src="characters.js"></script>
+</body>
+</html>
