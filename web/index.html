@@ -9,19 +9,18 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/flags.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body class="booting theme-classic">
 <canvas id="bg" aria-hidden="true"></canvas>
-<div id="table" aria-label="Card table"></div>
+<div id="table" aria-label="Card table" data-i18n-aria="ui.table"></div>
 <canvas id="fg" aria-hidden="true"></canvas>
 
 <header id="topbar">
   <div class="brand"><span class="logo-mark">♠♥</span><span class="logo-text">Kortbordet</span></div>
   <div id="hud-title" class="hud-title"></div>
   <div class="tools">
-    <button class="flag" data-lang="en" data-i18n-title="set.langEn"><span class="flag-img flag-en"></span></button>
-    <button class="flag" data-lang="sv" data-i18n-title="set.langSv"><span class="flag-img flag-sv"></span></button>
     <button id="btn-view" class="icon play-only" data-i18n-title="ui.toggleView">🎲</button>
     <button id="btn-mute" class="icon" data-i18n-title="ui.mute">🔊</button>
     <button id="btn-full" class="icon" data-i18n-title="ui.fullscreen">⛶</button>
@@ -85,11 +84,11 @@
   <section class="screen" id="screen-play" hidden></section>
 </main>
 
-<div id="overlay" hidden><div class="overlay-card panel"><button class="close icon" data-close aria-label="Close">✕</button><div id="overlay-body"></div></div></div>
+<div id="overlay" hidden><div class="overlay-card panel"><button class="close icon" data-close aria-label="Close" data-i18n-aria="act.close">✕</button><div id="overlay-body"></div></div></div>
 <div id="result" class="panel modal" hidden></div>
 <canvas id="cine" hidden></canvas>
 <div id="toast" role="status"></div>
 <div id="boot-error" hidden></div>
-<noscript>Kortbordet needs JavaScript.</noscript>
+<noscript>Kortbordet needs JavaScript. · Kortbordet behöver JavaScript.</noscript>
 </body>
 </html>

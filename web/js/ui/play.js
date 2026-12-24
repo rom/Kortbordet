@@ -3,7 +3,7 @@
 // chat. Works for single player, campaign, demo and online tables.
 
 import { h, $, clear, toast, md } from './dom.js';
-import { t, tx, setContext, cardLabel, gameText } from '../i18n.js';
+import { t, tx, getLang, setContext, cardLabel, gameText } from '../i18n.js';
 import { layout } from '../render/layout.js';
 import { createTable2D } from '../render/table2d.js';
 import { createStage } from '../render/stage.js';
@@ -425,7 +425,7 @@ class Play {
     const c = this.characters[seat];
     const q = this.deps.art?.characters?.quote;
     if (!c || !q) return;
-    const text = q(this.o.players[seat].characterId, situation, settings.lang);
+    const text = q(this.o.players[seat].characterId, situation, getLang());
     if (text) this.say(seat, text);
   }
 
@@ -480,13 +480,14 @@ class Play {
   // ---- round / game over ------------------------------------------------
   roundOver(status, snap, x = {}) {
     return new Promise((resolve) => {
-      const box = clear($('#round'));
+      const box = $('#round');
       const view = snap?.view;
-      box.append(h('h2', t('ui.roundOver')));
-      if (view?.table) box.append(sheet(view.table));
-      else box.append(scores(status, this.names));
       const go = () => { box.hidden = true; clearTimeout(timer); resolve(); };
-      if (!x.remote) box.append(h('button.btn.primary', { on: { click: go } }, t('ui.nextRound')));
+      this.fillRound = () => {
+        clear(box).append(h('h2', t('ui.roundOver')), view?.table ? sheet(view.table) : scores(status, this.names));
+        if (!x.remote) box.append(h('button.btn.primary', { on: { click: go } }, t('ui.nextRound')));
+      };
+      this.fillRound();
       box.hidden = false;
       const timer = setTimeout(go, this.o.mode === 'demo' ? 3500 : x.remote ? 4000 : 20000);
       this.deps.audio?.sfx('win');
@@ -510,8 +511,9 @@ class Play {
   showSheet() {
     const v = this.lastSnap?.view;
     if (!v?.table) return;
-    const box = clear($('#round'));
-    box.append(h('h2', t('ui.scoreSheet')), sheet(v.table), h('button.btn.primary', { on: { click: () => { box.hidden = true; } } }, t('act.ok')));
+    const box = $('#round');
+    this.fillRound = () => clear(box).append(h('h2', t('ui.scoreSheet')), sheet(v.table), h('button.btn.primary', { on: { click: () => { box.hidden = true; } } }, t('act.ok')));
+    this.fillRound();
     box.hidden = false;
   }
 

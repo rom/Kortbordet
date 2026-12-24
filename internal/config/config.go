@@ -192,7 +192,7 @@ func bind(fs *flag.FlagSet, c *Config) {
 	fs.IntVar(&c.ChatHistory, "chat-history", c.ChatHistory, "lobby chat lines kept for players who arrive later (0 = none)")
 	fs.IntVar(&c.RelayPerSecond, "relay-per-second", c.RelayPerSecond, "game messages per player and second at online tables")
 	fs.Var(&c.SessionTTL, "session-ttl", "an online player name is released after this long without a connection")
-	fs.StringVar(&c.DefaultLanguage, "default-language", c.DefaultLanguage, "client default language: "+strings.Join(Languages, ", "))
+	fs.StringVar(&c.DefaultLanguage, "default-language", c.DefaultLanguage, "language for browsers that prefer none of these: "+strings.Join(Languages, ", "))
 	fs.StringVar(&c.DefaultDifficulty, "default-difficulty", c.DefaultDifficulty, "client default difficulty: "+strings.Join(Difficulties, ", "))
 	fs.StringVar(&c.DefaultGame, "default-game", c.DefaultGame, "client default game for quick play: "+strings.Join(Games, ", "))
 	fs.StringVar(&c.DefaultView, "default-view", c.DefaultView, "client default board view: "+strings.Join(Views, ", "))

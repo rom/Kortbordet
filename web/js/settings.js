@@ -13,7 +13,7 @@ export const THEMES = ['classic', 'midnight', 'sunset', 'forest', 'royal', 'cont
 export const SPEEDS = { slow: 1.6, normal: 1, fast: 0.55, turbo: 0.3 };
 
 export const settings = {
-  lang: 'en',
+  lang: '', // '' = not chosen: see firstLanguage in i18n.js
   difficulty: 'normal',
   view: '2d',
   deck: 'classic',
@@ -41,8 +41,6 @@ export const onSettings = (f) => { listeners.add(f); return () => listeners.dele
 
 export function loadSettings(serverDefaults = {}) {
   const d = serverDefaults;
-  if (d.defaultLanguage) settings.lang = d.defaultLanguage;
-  else if ((navigator.language || '').toLowerCase().startsWith('sv')) settings.lang = 'sv';
   if (d.defaultDifficulty) settings.difficulty = d.defaultDifficulty;
   if (d.defaultView) settings.view = d.defaultView;
   if (d.defaultDeck) settings.deck = d.defaultDeck;
@@ -52,12 +50,13 @@ export function loadSettings(serverDefaults = {}) {
   if (d.defaultGame) settings.lastGame = d.defaultGame;
   if (typeof d.musicVolume === 'number') settings.music = d.musicVolume / 100;
   if (typeof d.sfxVolume === 'number') settings.sfx = d.sfxVolume / 100;
+  // before the saved settings: the arcade launcher may have saved the language alone
+  if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) settings.reducedMotion = true;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     for (const k of Object.keys(settings)) if (k in saved) settings[k] = saved[k];
     settings.keys = { ...DEFAULT_KEYS, ...(saved.keys || {}) };
   } catch { /* private mode or corrupt: keep defaults */ }
-  if (matchMedia?.('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem(KEY)) settings.reducedMotion = true;
   return settings;
 }
 
