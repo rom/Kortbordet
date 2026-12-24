@@ -2,11 +2,12 @@
 // the top bar and start on the title screen.
 
 import { api } from './api.js';
-import { loadDictionaries, setLang, t, translateDom, onLang } from './i18n.js';
+import { loadDictionaries, firstLanguage, setLang, getLang, t, translateDom, onLang } from './i18n.js';
+import { mountFlags, showFlags } from './langflags.js';
 import { settings, loadSettings, saveSettings, onSettings } from './settings.js';
 import { loadGames } from './games/index.js';
 import { setArcadeMode, inArcade, exitToArcade } from './arcade.js';
-import { $, $$, toast } from './ui/dom.js';
+import { $, h, toast } from './ui/dom.js';
 import { app } from './app.js';
 import { currentPlay } from './ui/play.js';
 import { net } from './net.js';
@@ -21,8 +22,8 @@ async function boot() {
   loadSettings(cfg);
   setArcadeMode(cfg.arcadeMode);
   await loadDictionaries('i18n/');
-  setLang(settings.lang);
-  document.documentElement.lang = settings.lang;
+  setLang(firstLanguage(settings.lang, cfg.defaultLanguage));
+  document.documentElement.lang = getLang();
   applyTheme();
 
   const [games, scenes, characters, cinema, audioMod, cardart] = await Promise.all([
@@ -79,15 +80,14 @@ function syncMute() {
 }
 
 function wireTopbar(audio) {
-  for (const f of $$('.flag')) {
-    f.addEventListener('click', () => {
-      saveSettings({ lang: f.dataset.lang });
-      setLang(f.dataset.lang);
-      $$('.flag').forEach((x) => x.classList.toggle('on', x.dataset.lang === settings.lang));
-      audio?.sfx?.('click');
-    });
-    f.classList.toggle('on', f.dataset.lang === settings.lang);
-  }
+  mountFlags({
+    names: { en: 'English', sv: 'Svenska' },
+    draw: (l) => h('span.flag-img.flag-' + l),
+    current: getLang,
+    onChange: onLang,
+    pick: (l) => { saveSettings({ lang: l }); setLang(l); audio?.sfx?.('click'); },
+  });
+  showFlags(true);
   $('#btn-mute').addEventListener('click', () => saveSettings({ muted: !settings.muted }));
   $('#btn-full').addEventListener('click', toggleFullscreen);
   $('#btn-help').addEventListener('click', () => app.overlay('help'));
@@ -124,5 +124,5 @@ function toggleFullscreen() {
 boot().catch((e) => {
   console.error(e);
   const el = document.getElementById('boot-error');
-  if (el) { el.hidden = false; el.textContent = 'Kortbordet could not start: ' + e.message; }
+  if (el) { el.hidden = false; el.textContent = 'Kortbordet could not start · Kortbordet kunde inte starta: ' + e.message; }
 });

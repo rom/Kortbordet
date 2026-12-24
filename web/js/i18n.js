@@ -18,6 +18,12 @@ export async function loadDictionaries(base = 'i18n/') {
 
 export function setDictionaries(d) { Object.assign(dicts, d); }
 export const getLang = () => lang;
+/** The language to start in: the player's saved choice, the first of the
+ *  browser's languages the game has, the server's default, English. */
+export function firstLanguage(saved, server, wanted = navigator.languages || [navigator.language]) {
+  const known = (l) => LANGS.find((x) => x === String(l || '').toLowerCase().split('-')[0]);
+  return known(saved) || wanted.map(known).find(Boolean) || known(server) || 'en';
+}
 export function setLang(l) {
   if (!LANGS.includes(l) || l === lang) return;
   lang = l;
@@ -106,6 +112,7 @@ export function tx(o) {
 export function translateDom(root = document) {
   root.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   root.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute('aria-label', el.title); });
+  root.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
 }
 

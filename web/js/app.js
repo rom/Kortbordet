@@ -44,10 +44,13 @@ export const app = {
   },
 
   refresh() {
-    if (this.overlayName) this.overlay(this.overlayName, true);
+    if (this.overlayName === 'pause') this.pause();
+    else if (this.overlayName === 'rules') renderHelp(clear($('#overlay-body')), this, this.helpTopic);
+    else if (this.overlayName) this.overlay(this.overlayName, true);
+    if (!$('#result').hidden) this.fillResult();
     if (this.screen && this.screen !== 'play') this.show(this.screen, this.screenArg);
     const p = currentPlay();
-    if (p) { setContext({ game: p.o.game }); p.buildHud(); p.render(p.lastSnap); }
+    if (p) { setContext({ game: p.o.game }); p.buildHud(); p.render(p.lastSnap); if (!$('#round').hidden) p.fillRound(); }
   },
 
   resetIdle() {
@@ -233,7 +236,7 @@ export const app = {
     body.append(h('h2', t('pause.title')),
       h('div.menu-col',
         btn('pause.resume', () => this.closeOverlay(), '.primary'),
-        btn('pause.rules', () => renderHelp(clear(body), this, 'game:' + p.o.game.id)),
+        btn('pause.rules', () => { this.overlayName = 'rules'; renderHelp(clear(body), this, 'game:' + p.o.game.id); }),
         btn('menu.settings', () => this.overlay('settings')),
         btn(p.view3d ? 'ui.view2d' : 'ui.view3d', () => { this.closeOverlay(); p.toggleView(); }),
         btn('pause.quit', () => {
@@ -358,6 +361,8 @@ export const app = {
 
   async gameOver(o, status, info) {
     const box = clear($('#result'));
+    let fill; // builds the texts in the current language
+    this.fillResult = () => { clear(box).append(...fill()); translateDom(box); };
     const won = info.won;
     if (o.mode === 'demo') {
       setTimeout(() => { if (this.screen === 'play') this.demo(this.demoOnly); }, 3000);
@@ -365,7 +370,7 @@ export const app = {
     }
     this.lastMusic = null;
     if (won) this.d.audio?.music({ kind: 'victory', seed: o.level || 1 });
-    const rows = h('ol.result-list', (status.ranking?.length ? status.ranking : info.names.map((_, i) => i)).map((s) =>
+    const rows = () => h('ol.result-list', (status.ranking?.length ? status.ranking : info.names.map((_, i) => i)).map((s) =>
       h('li' + (status.winners?.includes(s) ? '.winner' : '') + (s === info.me ? '.me' : ''), h('span', info.names[s]), h('b', status.scores?.[s] ?? ''))));
     if (o.mode === 'campaign') {
       const run = this.run;
@@ -374,30 +379,31 @@ export const app = {
         campaign.saveRun(run);
         if (settings.cinematics) await this.cinematic(o.level === 40 ? 'finale' : 'victory', { level: o.level, sceneId: o.scene });
         if (settings.cinematics && o.level < 40) await this.cinematic('levelup', { level: o.level, xp: run.xp, stamina: run.stamina, strength: run.strength, gain });
-        box.append(h('h2.win', t(o.level === 40 ? 'res.champion' : 'res.levelWon', { n: o.level })), rows,
+        fill = () => [h('h2.win', t(o.level === 40 ? 'res.champion' : 'res.levelWon', { n: o.level })), rows(),
           h('div.gains', h('span', `⭐ +${gain.xp} XP`), h('span', `🫀 +${gain.stamina}`), h('span', `💪 +${gain.strength}`), h('span', `🏆 +${gain.score.toLocaleString(getLang())}`)),
           h('div.row', o.level < 40 ? h('button.btn.primary.big', { on: { click: () => { box.hidden = true; this.startLevel(run.level); } } }, t('res.next')) : null,
-            h('button.btn', { on: { click: () => { box.hidden = true; this.show('campaign'); } } }, t('res.map'))));
+            h('button.btn', { on: { click: () => { box.hidden = true; this.show('campaign'); } } }, t('res.map')))];
         if (o.level === 40) await this.endRun(true);
       } else {
         const alive = campaign.loseLevel(run, info.seconds);
         campaign.saveRun(run);
         if (settings.cinematics) await this.cinematic('defeat', { level: o.level, sceneId: o.scene });
-        box.append(h('h2.lose', t('res.levelLost', { n: o.level })), rows,
-          alive ? h('p', t('res.retriesLeft', { n: run.retries })) : h('p', t('res.runOver')),
+        const { retries } = run;
+        fill = () => [h('h2.lose', t('res.levelLost', { n: o.level })), rows(),
+          alive ? h('p', t('res.retriesLeft', { n: retries })) : h('p', t('res.runOver')),
           h('div.row', alive ? h('button.btn.primary.big', { on: { click: () => { box.hidden = true; this.startLevel(o.level); } } }, t('res.retry')) : null,
-            h('button.btn', { on: { click: () => { box.hidden = true; this.show('campaign'); } } }, t('res.map'))));
+            h('button.btn', { on: { click: () => { box.hidden = true; this.show('campaign'); } } }, t('res.map')))];
         if (!alive) await this.endRun(false);
       }
     } else {
-      box.append(h('h2' + (won ? '.win' : '.lose'), t(won ? 'res.youWin' : 'res.youLose')), rows,
+      fill = () => [h('h2' + (won ? '.win' : '.lose'), t(won ? 'res.youWin' : 'res.youLose')), rows(),
         h('div.row',
           o.mode === 'quick' ? h('button.btn.primary.big', { on: { click: () => { box.hidden = true; this.play({ ...o, seed: undefined }); } } }, t('res.again')) : null,
-          h('button.btn', { on: { click: () => { box.hidden = true; this.show(o.mode === 'quick' ? 'quick' : 'online'); } } }, t('res.menu'))));
+          h('button.btn', { on: { click: () => { box.hidden = true; this.show(o.mode === 'quick' ? 'quick' : 'online'); } } }, t('res.menu')))];
       if (o.mode === 'quick' && won) this.submitScore({ score: quickScore(o, status, info), level: 1, variant: o.game.id, seconds: info.seconds });
     }
+    this.fillResult();
     box.hidden = false;
-    translateDom(box);
   },
 
   /** Finish a campaign run: submit the score and clear it. */

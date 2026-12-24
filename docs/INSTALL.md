@@ -148,7 +148,7 @@ change them in the in-game settings, which are stored in the browser)
 
 | Option | Default | Allowed values |
 |--------|---------|----------------|
-| `default-language` | `en` | `en`, `sv` |
+| `default-language` | `en` | for browsers that prefer neither: `en`, `sv` |
 | `default-difficulty` | `normal` | `super_easy`, `easy`, `normal`, `hard`, `super_hard`, `insane` |
 | `default-game` | `hearts` | `hearts`, `whist`, `spader`, `plump`, `skitgubbe`, `krig`, `vandatta`, `finnsisjon`, `svartepetter`, `sjuan`, `blackjack`, `rummy`, `ginrummy`, `femhundra`, `kasino` (preselected in Quick play) |
 | `default-view` | `2d` | `2d`, `3d` |

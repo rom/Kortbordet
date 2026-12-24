@@ -106,6 +106,7 @@
  "ui": {
   "back": "Back",
   "choose": "Choose",
+  "table": "Card table",
   "dealer": "Dealer",
   "demo": "DEMO",
   "demoPlayer": "Demo",

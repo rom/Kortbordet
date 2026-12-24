@@ -11,7 +11,7 @@ room, a beach, the woods, the jungle and a lounge) in 2D or 3D, alone, in a
 It is one small Go binary that serves everything; the players only need a
 browser, on a phone, a tablet, a desktop or a 4K TV. All graphics, film
 sequences, music and sound are generated in the browser, so there are no
-asset files. In English and Swedish.
+asset files. In English and Swedish, switched with the flags in the top right corner.
 
 ![A game of Hearts in 2D](docs/images/hearts-2d.jpg)
 
